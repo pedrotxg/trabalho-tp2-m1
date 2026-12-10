@@ -1,5 +1,14 @@
 <?php
 require __DIR__ . '/util.php';
+exigir_login();
+
+// GET: lista de livros do acervo
+if (metodo() === 'GET') {
+    responder_lista(consultar(
+        'SELECT id, titulo, isbn, autor, categoria, total, disponiveis FROM livros ORDER BY titulo'
+    ));
+}
+
 exigir_post();
 
 $erros = campos_vazios(['titulo', 'isbn', 'autor', 'categoria', 'editora', 'ano_publicacao', 'exemplares']);
@@ -19,14 +28,19 @@ if (!$erros) {
 }
 
 if ($erros) {
-    respnoder(false, 'Corrija os campos abaixo.', $erros, 422);
+    responder(false, 'Corrija os campos abaixo.', $erros, 422);
 }
 
 // Lógica extra: ISBN único
-$dados = carregar_dados();
-if (buscar($dados['livros'], 'isbn', $isbn)) {
-    respnoder(false, 'Livro não cadastrado.', ['Já existe um livro com este ISBN.'], 422);
+if (consultar_um('SELECT id FROM livros WHERE isbn = ?', [$isbn])) {
+    responder(false, 'Livro não cadastrado.', ['Já existe um livro com este ISBN.'], 422);
 }
 
 $total = (int) campo('exemplares');
-respnoder(true, 'Livro "' . campo('titulo') . '" cadastrado com ' . $total . ' exemplar(es) disponível(is).');
+executar(
+    'INSERT INTO livros (titulo, isbn, autor, categoria, editora, ano_publicacao, total, disponiveis)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+    [campo('titulo'), $isbn, campo('autor'), campo('categoria'), campo('editora'), (int) $ano, $total, $total]
+);
+
+responder(true, 'Livro "' . campo('titulo') . '" cadastrado com ' . $total . ' exemplar(es) disponível(is).');

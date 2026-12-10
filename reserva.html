@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Reserva de Livro</title>
+  <script src="app.js"></script>
 </head>
 <body>
   <menutpi2>
@@ -12,7 +13,9 @@
       <a href="livro.html">Livro</a> |
       <a href="emprestimo.html">Empréstimo</a> |
       <a href="devolucao.html">Devolução</a> |
-      <a href="reserva.html">Reserva</a>
+      <a href="reserva.html">Reserva</a> |
+      <a href="usuario.html">Usuários</a> |
+      <span id="usuario-logado"></span> - <a href="logout.php">Sair</a>
     </nav>
   </menutpi2>
 
@@ -37,25 +40,26 @@
 
   <h2>Reservas</h2>
   <table border="1" cellpadding="4">
-    <tr><th>ID</th><th>Leitor</th><th>Livro</th><th>Data</th><th>Status</th></tr>
-    <tr><td>1</td><td>Rafaela Nogueira</td><td>Capitães da Areia</td><td>02/10/2026</td><td>Ativa</td></tr>
+    <thead>
+      <tr><th>ID</th><th>Leitor</th><th>Livro</th><th>Data</th><th>Status</th></tr>
+    </thead>
+    <tbody data-fonte="reserva.php" data-colunas="id,leitor,livro,data,status"></tbody>
   </table>
 
   <h2>Leitores cadastrados</h2>
   <table border="1" cellpadding="4">
-    <tr><th>ID</th><th>Nome</th><th>CPF</th><th>E-mail</th><th>Nascimento</th><th>Tipo</th></tr>
-    <tr><td>1</td><td>Pedro Teixeira</td><td>11122233344</td><td>pedroteixeira@escola.com</td><td>21/12/2002</td><td>Aluno</td></tr>
-    <tr><td>2</td><td>Rafaela Nogueira</td><td>22233344455</td><td>rafaelanogueira@escola.com</td><td>01/08/2001</td><td>Aluno</td></tr>
-    <tr><td>3</td><td>Sarah Gontijo</td><td>33344455566</td><td>sarahgontijo@escola.com</td><td>09/01/1985</td><td>Professor</td></tr>
+    <thead>
+      <tr><th>ID</th><th>Nome</th><th>CPF</th><th>E-mail</th><th>Nascimento</th><th>Tipo</th></tr>
+    </thead>
+    <tbody data-fonte="leitor.php" data-colunas="id,nome,cpf,email,nascimento,tipo"></tbody>
   </table>
 
   <h2>Livros do acervo</h2>
   <table border="1" cellpadding="4">
-    <tr><th>ID</th><th>Título</th><th>ISBN</th><th>Autor</th><th>Categoria</th><th>Total</th><th>Disponíveis</th></tr>
-    <tr><td>1</td><td>Dom Casmurro</td><td>9788501000011</td><td>Machado de Assis</td><td>Romance</td><td>3</td><td>2</td></tr>
-    <tr><td>2</td><td>O Pequeno Príncipe</td><td>9788501000028</td><td>Antoine de Saint-Exupéry</td><td>Infantojuvenil</td><td>2</td><td>1</td></tr>
-    <tr><td>3</td><td>Capitães da Areia</td><td>9788501000035</td><td>Jorge Amado</td><td>Romance</td><td>1</td><td>0</td></tr>
-    <tr><td>4</td><td>Vidas Secas</td><td>9788501000042</td><td>Graciliano Ramos</td><td>Romance</td><td>2</td><td>1</td></tr>
+    <thead>
+      <tr><th>ID</th><th>Título</th><th>ISBN</th><th>Autor</th><th>Categoria</th><th>Total</th><th>Disponíveis</th></tr>
+    </thead>
+    <tbody data-fonte="livro.php" data-colunas="id,titulo,isbn,autor,categoria,total,disponiveis"></tbody>
   </table>
 
   <p><a href="index.html">Voltar à página inicial</a></p>

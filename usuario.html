@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Usuários do Sistema</title>
+  <script src="app.js"></script>
+</head>
+<body>
+  <menutpi2>
+    <nav>
+      <a href="index.html">Início</a> |
+      <a href="leitor.html">Leitor</a> |
+      <a href="livro.html">Livro</a> |
+      <a href="emprestimo.html">Empréstimo</a> |
+      <a href="devolucao.html">Devolução</a> |
+      <a href="reserva.html">Reserva</a> |
+      <a href="usuario.html">Usuários</a> |
+      <span id="usuario-logado"></span> - <a href="logout.php">Sair</a>
+    </nav>
+  </menutpi2>
+
+  <h1>Usuários do Sistema</h1>
+  <form action="usuario.php" method="post">
+    <tpi2>
+      <input type="hidden" name="id" id="usuario-id">
+      <p><label>Nome: <input type="text" name="nome" id="usuario-nome"></label></p>
+      <p><label>Login: <input type="text" name="login" id="usuario-login"></label></p>
+      <p><label>Senha: <input type="password" name="senha"></label>
+        <small id="dica-senha" hidden>(deixe em branco para manter a senha atual)</small></p>
+      <p>
+        <button type="submit" id="botao-salvar">Cadastrar</button>
+        <button type="button" id="botao-cancelar" hidden>Cancelar edição</button>
+      </p>
+    </tpi2>
+  </form>
+  <div id="resultado"></div>
+
+  <h2>Usuários cadastrados</h2>
+  <table border="1" cellpadding="4">
+    <thead>
+      <tr><th>ID</th><th>Nome</th><th>Login</th><th>Ações</th></tr>
+    </thead>
+    <tbody data-fonte="usuario.php" data-colunas="id,nome,login" data-acoes="sim"></tbody>
+  </table>
+
+  <p><a href="index.html">Voltar à página inicial</a></p>
+  <script src="enviar.js"></script>
+  <script src="usuario.js"></script>
+</body>
+</html>

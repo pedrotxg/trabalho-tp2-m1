@@ -1,5 +1,15 @@
 <?php
 require __DIR__ . '/util.php';
+exigir_login();
+
+// GET: lista de leitores para a tabela da página
+if (metodo() === 'GET') {
+    responder_lista(consultar(
+        "SELECT id, nome, cpf, email, DATE_FORMAT(nascimento, '%d/%m/%Y') AS nascimento, tipo
+         FROM leitores ORDER BY nome"
+    ));
+}
+
 exigir_post();
 
 $erros = campos_vazios(['nome', 'cpf', 'email', 'telefone', 'nascimento', 'tipo']);
@@ -21,18 +31,22 @@ if (!$erros) {
 }
 
 if ($erros) {
-    respnoder(false, 'Corrija os campos abaixo.', $erros, 422);
+    responder(false, 'Corrija os campos abaixo.', $erros, 422);
 }
 
 // Lógica extra: CPF único e idade mínima
-$dados = carregar_dados();
-if (buscar($dados['leitores'], 'cpf', $cpf)) {
-    respnoder(false, 'Leitor não cadastrado.', ['Já existe um leitor com este CPF.'], 422);
+if (consultar_um('SELECT id FROM leitores WHERE cpf = ?', [$cpf])) {
+    responder(false, 'Leitor não cadastrado.', ['Já existe um leitor com este CPF.'], 422);
 }
 
 $idade = (new DateTime(campo('nascimento')))->diff(new DateTime('today'))->y;
 if ($idade < 6) {
-    respnoder(false, 'Leitor não cadastrado.', ['A idade mínima para cadastro é 6 anos.'], 422);
+    responder(false, 'Leitor não cadastrado.', ['A idade mínima para cadastro é 6 anos.'], 422);
 }
 
-respnoder(true, 'Leitor ' . campo('nome') . ' cadastrado com sucesso.');
+executar(
+    'INSERT INTO leitores (nome, cpf, email, telefone, nascimento, tipo) VALUES (?, ?, ?, ?, ?, ?)',
+    [campo('nome'), $cpf, campo('email'), campo('telefone'), campo('nascimento'), campo('tipo')]
+);
+
+responder(true, 'Leitor ' . campo('nome') . ' cadastrado com sucesso.');

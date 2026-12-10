@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Registro de Devolução</title>
+  <script src="app.js"></script>
 </head>
 <body>
   <menutpi2>
@@ -12,7 +13,9 @@
       <a href="livro.html">Livro</a> |
       <a href="emprestimo.html">Empréstimo</a> |
       <a href="devolucao.html">Devolução</a> |
-      <a href="reserva.html">Reserva</a>
+      <a href="reserva.html">Reserva</a> |
+      <a href="usuario.html">Usuários</a> |
+      <span id="usuario-logado"></span> - <a href="logout.php">Sair</a>
     </nav>
   </menutpi2>
 
@@ -46,18 +49,18 @@
 
   <h2>Empréstimos</h2>
   <table border="1" cellpadding="4">
-    <tr><th>Código</th><th>Leitor</th><th>Livro</th><th>Data</th><th>Prevista</th><th>Devolução</th><th>Status</th></tr>
-    <tr><td>1</td><td>Rafaela Nogueira</td><td>Dom Casmurro</td><td>01/10/2026</td><td>15/10/2026</td><td>-</td><td>Ativo</td></tr>
-    <tr><td>2</td><td>Rafaela Nogueira</td><td>O Pequeno Príncipe</td><td>01/10/2026</td><td>15/10/2026</td><td>-</td><td>Ativo</td></tr>
-    <tr><td>3</td><td>Rafaela Nogueira</td><td>Capitães da Areia</td><td>01/10/2026</td><td>15/10/2026</td><td>-</td><td>Ativo</td></tr>
-    <tr><td>4</td><td>Sarah Gontijo</td><td>Vidas Secas</td><td>01/08/2026</td><td>15/08/2026</td><td>22/08/2026</td><td>Devolvido</td></tr>
-    <tr><td>5</td><td>Pedro Teixeira</td><td>Vidas Secas</td><td>01/09/2026</td><td>15/09/2026</td><td>-</td><td>Ativo</td></tr>
+    <thead>
+      <tr><th>Código</th><th>Leitor</th><th>Livro</th><th>Data</th><th>Prevista</th><th>Devolução</th><th>Status</th></tr>
+    </thead>
+    <tbody data-fonte="emprestimo.php" data-colunas="id,leitor,livro,data,prevista,devolucao,status"></tbody>
   </table>
 
   <h2>Multas</h2>
   <table border="1" cellpadding="4">
-    <tr><th>ID</th><th>Empréstimo</th><th>Leitor</th><th>Dias de atraso</th><th>Valor (R$)</th><th>Status</th></tr>
-    <tr><td>1</td><td>4</td><td>Sarah Gontijo</td><td>7</td><td>3,50</td><td>Pendente</td></tr>
+    <thead>
+      <tr><th>ID</th><th>Empréstimo</th><th>Leitor</th><th>Dias de atraso</th><th>Valor (R$)</th><th>Status</th></tr>
+    </thead>
+    <tbody data-fonte="devolucao.php" data-colunas="id,id_emprestimo,leitor,dias_atraso,valor,status"></tbody>
   </table>
 
   <p><a href="index.html">Voltar à página inicial</a></p>

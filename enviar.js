@@ -10,8 +10,25 @@ document.addEventListener('DOMContentLoaded', () => {
         method: 'POST',
         body: new FormData(form)
       });
+      if (resp.status === 401) {
+        window.location.href = 'login.html';
+        return;
+      }
       const dados = await resp.json();
       mostrar(dados);
+      if (dados.sucesso) {
+        if (dados.redirecionar) {
+          window.location.href = dados.redirecionar;
+          return;
+        }
+        form.reset();
+        if (typeof window.aposSalvar === 'function') {
+          window.aposSalvar();
+        }
+        if (typeof window.carregarTabelas === 'function') {
+          window.carregarTabelas();
+        }
+      }
     } catch (erro) {
       resultado.textContent = 'Erro de comunicação com o servidor.';
     }

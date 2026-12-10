@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Cadastro de Leitor</title>
+  <script src="app.js"></script>
 </head>
 <body>
   <menutpi2>
@@ -12,7 +13,9 @@
       <a href="livro.html">Livro</a> |
       <a href="emprestimo.html">Empréstimo</a> |
       <a href="devolucao.html">Devolução</a> |
-      <a href="reserva.html">Reserva</a>
+      <a href="reserva.html">Reserva</a> |
+      <a href="usuario.html">Usuários</a> |
+      <span id="usuario-logado"></span> - <a href="logout.php">Sair</a>
     </nav>
   </menutpi2>
 
@@ -39,10 +42,10 @@
 
   <h2>Leitores cadastrados</h2>
   <table border="1" cellpadding="4">
-    <tr><th>ID</th><th>Nome</th><th>CPF</th><th>E-mail</th><th>Nascimento</th><th>Tipo</th></tr>
-    <tr><td>1</td><td>Pedro Teixeira</td><td>11122233344</td><td>pedroteixeira@escola.com</td><td>21/12/2002</td><td>Aluno</td></tr>
-    <tr><td>2</td><td>Rafaela Nogueira</td><td>22233344455</td><td>rafaelanogueira@escola.com</td><td>01/08/2001</td><td>Aluno</td></tr>
-    <tr><td>3</td><td>Sarah Gontijo</td><td>33344455566</td><td>sarahgontijo@escola.com</td><td>09/01/1985</td><td>Professor</td></tr>
+    <thead>
+      <tr><th>ID</th><th>Nome</th><th>CPF</th><th>E-mail</th><th>Nascimento</th><th>Tipo</th></tr>
+    </thead>
+    <tbody data-fonte="leitor.php" data-colunas="id,nome,cpf,email,nascimento,tipo"></tbody>
   </table>
 
   <p><a href="index.html">Voltar à página inicial</a></p>
