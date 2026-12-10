@@ -1,5 +1,5 @@
 <?php
-// Configuração do banco (padrão do XAMPP). Ajuste se o MySQL usar outra senha.
+// Configuração do banco (padrão do XAMPP)
 const DB_HOST = 'localhost';
 const DB_NOME = 'biblioteca_tp2';
 const DB_USUARIO = 'root';

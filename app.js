@@ -1,5 +1,4 @@
 // Usado pelas páginas protegidas: confere a sessão no PHP e carrega as tabelas do banco.
-
 // Esconde a página até o PHP confirmar que há um usuário logado.
 document.documentElement.style.visibility = 'hidden';
 

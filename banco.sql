@@ -1,5 +1,4 @@
 -- Biblioteca Escolar - script de criação do banco de dados
--- Basta executar este arquivo no MySQL/MariaDB (ex.: phpMyAdmin > Importar).
 -- Usuário inicial do sistema: login "admin", senha "admin123".
 
 SET NAMES utf8mb4;

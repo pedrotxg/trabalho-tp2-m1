@@ -4,7 +4,7 @@ require_once __DIR__ . '/conexao.php';
 header('Content-Type: application/json; charset=utf-8');
 session_start();
 
-// Qualquer erro de banco vira uma resposta JSON em vez de uma página de erro.
+// Qualquer erro de banco vira uma resposta JSON em vez de uma página de erro
 set_exception_handler(function ($e) {
     responder(false, 'Erro no servidor: ' . $e->getMessage(), [], 500);
 });
